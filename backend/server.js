@@ -17,7 +17,7 @@ const app = express();
 
 app.use(cors());
 app.use("/api/payments/webhook", express.raw({ type: "application/json" }));
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use(express.json());
 app.get("/api-docs.json", (req, res) => res.json(swaggerSpec));
 app.use("/api/orders", orderRoutes);
 app.use("/api/riders", riderRoutes);
